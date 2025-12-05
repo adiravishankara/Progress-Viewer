@@ -1,0 +1,99 @@
+Construction Progress Viewer (Simple Specification)
+
+This document outlines the core functional requirements for a mobile WebGL application designed to visualize construction progress over time using geospatial 3D data. This is a pure feature test focusing only on the core visualization and data management loop.
+
+DO NOT BUILD ANY EXTRA PAGES LIKE LANDING PAGE, LOGIN, OR ANY EXTRA FEATURES RELATED TO WORKABILITY.
+
+1. Core Experience & Technology
+
+Component
+
+Detail
+
+Application Type
+
+Mobile-First WebGL Application
+
+Base Mapping
+
+MapLibre GL JS (for 2D context and location anchoring)
+
+Visualization
+
+Three.js / WebGL (for high-performance 3D rendering)
+
+Data Persistence
+
+Local Storage (for bookmarks and configuration persistence)
+
+Goal
+
+Allow users to inspect a construction site's progress via 3D models linked to a timeline.
+
+2. Key Features and Workflows
+
+2.1 Geospatial View and 3D Model Overlay
+
+Workflow: The application loads a base map and displays a single 3D model (mesh, point cloud, etc.) geo-anchored to the map's location.
+
+Result: Users see a realistic, interactive 3D view of the site sitting precisely on top of the real-world map location. Simple conceptual 3D models can be dropped for comparative context.
+
+2.2 Stage Timeline and Camera Persistence
+
+Feature: A dynamic timeline slider component, based on defined Stages (e.g., Dig, Pour, Build), is present on the screen.
+
+Workflow: When a user interacts with the slider, the system immediately swaps out the currently rendered 3D model for the model associated with the new Stage.
+
+Critical Requirement: The application must strictly maintain the exact camera position (latitude, longitude, angle, zoom) across all stage switches, enabling direct visual comparison of progress over time.
+
+2.3 Annotations and Bookmarking
+
+Feature: Users can drop persistent, rich-media observation pins anywhere on the map or 3D view.
+
+Workflow:
+
+User taps a "Drop Pin" button.
+
+User taps a location on the map.
+
+A form prompts the user to add rich content (Title, Notes, Image/Video URLs).
+
+Result: The annotation is saved to local storage and persists as a visible pin on the map across all stages. The pin records which Stage was active when it was placed.
+
+3. Data Structure (Client-Side)
+
+The application manages data structures locally, persisting key arrays in browser storage.
+
+Data Entity
+
+Purpose
+
+Key Fields
+
+Project Configuration
+
+Defines the site's initial location and the list of available stages.
+
+name, location, stages, viewData (list of models/captures).
+
+Stage Configuration
+
+Defines the chronological milestones used by the slider.
+
+id, name, order.
+
+View Data
+
+Links a specific 3D asset file (assetUrl) to a defined stageId.
+
+captureDate, stageId, assetUrl.
+
+Bookmarks
+
+User-created annotations.
+
+id, location (lat/lng), title, stageId, mediaUrl.
+
+4. Constraint (Pure Feature Test)
+
+The implementation must focus solely on the features above. It must be self-contained, initialize immediately upon load, and utilize client-side storage for all data persistence.

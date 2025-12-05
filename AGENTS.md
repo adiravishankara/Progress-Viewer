@@ -1,0 +1,1 @@
+after every major change, append changelog.md with the changes you made.
